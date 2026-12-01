@@ -4,6 +4,7 @@ import { routing } from "./i18n/routing";
 import { LOGOFOLIO_SECTION, LOGOFOLIO_SLUGS } from "./lib/logofolioSlugs";
 import { PORTFOLIO_SECTION, PORTFOLIO_SINGLE_SLUGS } from "./lib/portfolioSlugs";
 import { SECTIONS } from "./lib/sections";
+import { TEAM_SECTION, TEAM_SLUGS } from "./lib/team";
 
 const intl = createMiddleware(routing);
 
@@ -12,6 +13,7 @@ const SECTION_SLUGS = new Set<string>(SECTIONS.map(({ slug }) => slug));
 const SUBPAGES: Record<string, Set<string>> = {
   [LOGOFOLIO_SECTION]: new Set<string>(LOGOFOLIO_SLUGS),
   [PORTFOLIO_SECTION]: new Set<string>(PORTFOLIO_SINGLE_SLUGS),
+  [TEAM_SECTION]: new Set<string>(TEAM_SLUGS),
 };
 
 /**
@@ -22,6 +24,8 @@ const SUBPAGES: Record<string, Set<string>> = {
 function isKnownPath(segments: string[]): boolean {
   if (segments.length === 0) return true;
   const [section, slug, ...rest] = segments;
+  // /team no es una sección: solo existen las tarjetas /team/[member]
+  if (section === TEAM_SECTION) return slug !== undefined && rest.length === 0 && SUBPAGES[TEAM_SECTION].has(slug);
   if (!SECTION_SLUGS.has(section)) return false;
   if (slug === undefined) return true;
   return rest.length === 0 && Boolean(SUBPAGES[section]?.has(slug));

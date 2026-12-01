@@ -18,6 +18,24 @@
 
   /* Tamaño de las frases de sección (statements): text-statement */
   --text-statement: clamp(2rem, 6vw, 5.5rem);
+
+  /* Pistas de gesto de la tarjeta del equipo (usar con motion-safe:) */
+  --animate-swipe-hint: swipe-hint 1.4s ease-in-out infinite;
+  --animate-swipe-hint-left: swipe-hint-left 1.4s ease-in-out infinite;
+  --animate-bounce-arrow: bounce-arrow 1.6s ease-in-out infinite;
+
+  @keyframes swipe-hint {
+    0%, 100% { transform: translateX(0); }
+    50% { transform: translateX(4px); }
+  }
+  @keyframes swipe-hint-left {
+    0%, 100% { transform: translateX(0); }
+    50% { transform: translateX(-4px); }
+  }
+  @keyframes bounce-arrow {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-6px); }
+  }
 }
 
 @theme inline {

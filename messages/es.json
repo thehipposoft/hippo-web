@@ -315,6 +315,10 @@
         "industry": "Inmobiliaria",
         "work": "Diseño + Código + SEO"
       },
+      "Lumina": {
+        "industry": "Tecnología - OLED",
+        "work": "Branding + Diseño web + Código"
+      },
       "FerreteriaGAY": {
         "industry": "Materiales y construcción",
         "work": "Código + SEO"
@@ -682,6 +686,31 @@
         "coffee": "El amante del café",
         "thinker": "El pensador"
       }
+    }
+  },
+  "Team": {
+    "members": {
+      "diego": {
+        "role": "Consultor Digital",
+        "description": "Director en HippoSoft. Contactame por email o WhatsApp."
+      },
+      "juan": {
+        "role": "Creative Web Developer",
+        "description": "Creative Web Developer en HippoSoft. Contactame por email o WhatsApp."
+      },
+      "majo": {
+        "role": "UI/UX & Brand Lead",
+        "description": "UI/UX & Brand Lead en HippoSoft. Contactame por email o WhatsApp."
+      }
+    },
+    "card": {
+      "back": "Volver a la tarjeta",
+      "scanToOpen": "Escaneá este código para abrir esta misma tarjeta en otro celular",
+      "scanToSave": "Escaneá este código para guardar el contacto de {name} en tu celular",
+      "swipeToSave": "Deslizá o tocá para guardar el contacto",
+      "swipeToQr": "Deslizá o tocá para ver el QR",
+      "swipeToHippo": "Deslizá o tocá para conocer a Hippo",
+      "hippoHello": "¡Hola! Soy la mascota de HippoSoft"
     }
   }
 }
