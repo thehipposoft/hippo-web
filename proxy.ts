@@ -1,6 +1,7 @@
 import { NextResponse, type NextRequest } from "next/server";
 import createMiddleware from "next-intl/middleware";
 import { routing } from "./i18n/routing";
+import { FORM_PATHS } from "./lib/formRoutes";
 import { LOGOFOLIO_SECTION, LOGOFOLIO_SLUGS } from "./lib/logofolioSlugs";
 import { PORTFOLIO_SECTION, PORTFOLIO_SINGLE_SLUGS } from "./lib/portfolioSlugs";
 import { SECTIONS } from "./lib/sections";
@@ -13,8 +14,13 @@ const SECTION_SLUGS = new Set<string>(SECTIONS.map(({ slug }) => slug));
 const SUBPAGES: Record<string, Set<string>> = {
   [LOGOFOLIO_SECTION]: new Set<string>(LOGOFOLIO_SLUGS),
   [PORTFOLIO_SECTION]: new Set<string>(PORTFOLIO_SINGLE_SLUGS),
-  [TEAM_SECTION]: new Set<string>(TEAM_SLUGS),
 };
+// Rutas fijas fuera de las secciones: /team, /team/[member] y los formularios
+const STATIC_PATHS = new Set<string>([
+  TEAM_SECTION,
+  ...TEAM_SLUGS.map((slug) => `${TEAM_SECTION}/${slug}`),
+  ...FORM_PATHS,
+]);
 
 /**
  * ¿La ruta (sin locale) existe? Con cacheComponents, un slug no listado se sirve con la página
@@ -23,9 +29,8 @@ const SUBPAGES: Record<string, Set<string>> = {
  */
 function isKnownPath(segments: string[]): boolean {
   if (segments.length === 0) return true;
+  if (STATIC_PATHS.has(segments.join("/"))) return true;
   const [section, slug, ...rest] = segments;
-  // /team no es una sección: solo existen las tarjetas /team/[member]
-  if (section === TEAM_SECTION) return slug !== undefined && rest.length === 0 && SUBPAGES[TEAM_SECTION].has(slug);
   if (!SECTION_SLUGS.has(section)) return false;
   if (slug === undefined) return true;
   return rest.length === 0 && Boolean(SUBPAGES[section]?.has(slug));

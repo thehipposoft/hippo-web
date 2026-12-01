@@ -3,6 +3,7 @@ import { routing } from "@/i18n/routing";
 import { LOGOFOLIO_SECTION, LOGOFOLIO_SLUGS } from "@/lib/logofolioSlugs";
 import { PORTFOLIO_SECTION, PORTFOLIO_SINGLE_SLUGS } from "@/lib/portfolioSlugs";
 import { SECTIONS } from "@/lib/sections";
+import { ONBOARDING_PATH } from "@/lib/formRoutes";
 import { TEAM_MEMBERS, TEAM_SECTION } from "@/lib/team";
 import { SITE_URL, localizedPath } from "@/lib/seo";
 
@@ -13,7 +14,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...SECTIONS.map(({ slug }) => `/${slug}`),
     ...LOGOFOLIO_SLUGS.map((slug) => `/${LOGOFOLIO_SECTION}/${slug}`),
     ...PORTFOLIO_SINGLE_SLUGS.map((slug) => `/${PORTFOLIO_SECTION}/${slug}`),
+    `/${TEAM_SECTION}`,
     ...TEAM_MEMBERS.map(({ slug }) => `/${TEAM_SECTION}/${slug}`),
+    // Solo la intro: /onboarding/form y /brand-discovery son noindex
+    ONBOARDING_PATH,
   ];
 
   return hrefs.flatMap((href) => {
