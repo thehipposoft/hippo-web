@@ -90,6 +90,7 @@ export const LOGOFOLIO: LogofolioProject[] = [
     data: {
       logo: "/assets/images/logofolio/rock-steady.png",
       backgroundOne: "/assets/images/logofolio/rs/background.jpg",
+      scrollCueClassName: "text-white",
       backgroundTwo: "/assets/images/logofolio/rs/rocksteady.webp",
       itemImage: "/assets/images/logofolio/rs/rock-1.webp",
       colorPrimary: "#040D26",

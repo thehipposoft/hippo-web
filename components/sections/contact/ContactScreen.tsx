@@ -5,12 +5,13 @@ import { gsap } from "gsap";
 import { useTranslations } from "next-intl";
 import LightGridLines from "@/components/LightGridLines";
 import SectionMenu from "@/components/SectionMenu";
-import ContactForm, { CONTACT_EMAILS } from "@/components/sections/contact/ContactForm";
+import ContactForm, { CONTACT_EMAILS, FORM_BUTTON } from "@/components/sections/contact/ContactForm";
 import { takeHeroArrival } from "@/lib/heroArrival";
 import type { Section } from "@/lib/sections";
 import { useGsap } from "@/lib/useGsap";
 
-const PHONE = "+61 414 286 242";
+// WhatsApp de +61 414 286 242 (wa.me usa solo dígitos, con código de país)
+const WHATSAPP_URL = "https://wa.me/61414286242";
 
 type ContactScreenProps = {
   section: Section;
@@ -89,16 +90,16 @@ export default function ContactScreen({ section, intro = true }: ContactScreenPr
               ))}
             </span>
           </li>
-          <li>
-            <a href={`tel:${PHONE.replaceAll(" ", "")}`} className="flex items-center gap-3 hover:underline">
-              {/* TODO: reemplazar por el ícono dibujado a mano del diseño */}
-              <svg aria-hidden viewBox="0 0 48 48" fill="none" className="w-[clamp(2rem,2.6vw,3rem)]">
-                <rect x="15" y="6" width="18" height="34" rx="3" stroke="currentColor" strokeWidth={2} />
-                <circle cx="24" cy="34" r="1.6" fill="currentColor" />
-                <path d="M19 18c3-4 7-4 10 0-3 4-7 4-10 0Z" stroke="currentColor" strokeWidth={1.6} />
-                <path d="M9 12l3 2M8 24h4M9 36l3-2M39 12l-3 2M40 24h-4M39 36l-3-2" stroke="currentColor" strokeWidth={1.6} strokeLinecap="round" />
-              </svg>
-              {PHONE}
+          <li className="flex items-center gap-3">
+            {/* TODO: reemplazar por el ícono dibujado a mano del diseño */}
+            <svg aria-hidden viewBox="0 0 48 48" fill="none" className="w-[clamp(2rem,2.6vw,3rem)] shrink-0">
+              <rect x="15" y="6" width="18" height="34" rx="3" stroke="currentColor" strokeWidth={2} />
+              <circle cx="24" cy="34" r="1.6" fill="currentColor" />
+              <path d="M19 18c3-4 7-4 10 0-3 4-7 4-10 0Z" stroke="currentColor" strokeWidth={1.6} />
+              <path d="M9 12l3 2M8 24h4M9 36l3-2M39 12l-3 2M40 24h-4M39 36l-3-2" stroke="currentColor" strokeWidth={1.6} strokeLinecap="round" />
+            </svg>
+            <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className={FORM_BUTTON}>
+              {t("whatsapp")}
             </a>
           </li>
         </ul>

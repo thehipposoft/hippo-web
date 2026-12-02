@@ -1,6 +1,7 @@
 import { Fragment } from "react";
 import { useTranslations } from "next-intl";
 import SectionHeroLines from "@/components/SectionHeroLines";
+import SectionHeroScrollCue from "@/components/SectionHeroScrollCue";
 import SectionMenu from "@/components/SectionMenu";
 import type { Section } from "@/lib/sections";
 
@@ -46,6 +47,9 @@ export default function SectionHero({ section, intro = true }: SectionHeroProps)
           ))}
         </h1>
       </div>
+
+      {/* En la capa de transición no va: aparece recién en la página */}
+      {intro && <SectionHeroScrollCue />}
 
       <SectionMenu section={section} />
     </div>

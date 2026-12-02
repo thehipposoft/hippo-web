@@ -1,15 +1,13 @@
 'use client'
 import { useRef, type ReactNode } from 'react'
 import Image from 'next/image'
-import gsap from 'gsap'
+import { createLogofolioSingle } from '@/animations/branding/logofolioSingle'
+import ScrollCue from '@/components/ScrollCue'
 import { useGsap } from '@/lib/useGsap'
-import { ScrollTrigger } from "gsap/ScrollTrigger"
 import LogofolioSingleComp from './LogofolioSingleComp'
 import { useTranslations } from 'next-intl'
 import { LOGOFOLIO_ANCHOR, LOGOFOLIO_SECTION } from '@/lib/logofolioSlugs'
 import { Link } from '@/i18n/navigation'
-
-gsap.registerPlugin(ScrollTrigger);
 
 export interface LogofolioTypes {
     logo: string,
@@ -39,6 +37,8 @@ export interface LogofolioTypes {
     vectorColors?: string[]
     /** Reemplaza todo lo que sigue a los colores (leyenda, fondo final y ficha con galería) */
     ending?: ReactNode
+    /** Color del cartel "scroll" sobre backgroundOne (por defecto negro; blanco en fondos oscuros) */
+    scrollCueClassName?: string
 }
 
 type LogofolioObjectTypes = {
@@ -52,109 +52,31 @@ const NewLogofolioComp = ({
     const container = useRef<HTMLDivElement>(null)
     const t = useTranslations('Logofolio.ui')
 
-    useGsap(() => {
-        const mm = gsap.matchMedia();
-        mm.add("(min-width: 1200px)", () => {
-            gsap.to(".head", {
-                scrollTrigger: {
-                    start: "0 top",
-                    end: "300 25%",
-                    scrub: 2,
-                },
-            minHeight: "4rem",
-            backgroundColor: "#FFFFFF30"
-            })
-        })
-        mm.add("(max-width: 600px)", () => {
-            gsap.to(".head", {
-                scrollTrigger: {
-                    start: "0 top",
-                    end: "300 25%",
-                    scrub: 2,
-                },
-            minHeight: "8rem",
-            backgroundColor: "#FFFFFF30"
-            })
-        })
-        gsap.from('.title', {
-            opacity: 0,
-            y: '-120%',
-            rotate: '-12deg',
-            duration: 1.2,
-            delay: 1,
-            ease: 'back.out'
-        })
-        gsap.from(".svg", {
-            opacity: 0,
-            duration: 1,
-            delay: 3,
-            y: -50,
-        })
-        gsap.to(".svg", {
-            scrollTrigger: {
-                    trigger: container.current,
-                    start: "20 top",
-                    scrub: 2,
-                },
-            opacity: 0,
-            duration: 2,
-        })
-        gsap.to(".title", {
-            scrollTrigger: {
-                start: "0 top",
-                end: "300 25%",
-                scrub: 2,
-            },
-        fontSize: "2rem",
-        })
-
-        gsap.from(".logo", {
-            scrollTrigger: {
-                trigger: ".logo",
-                start: "-40% center",
-                end: "center center",
-                scrub: 1,
-            },
-            opacity: 0,
-            y: 25,
-            scale: .8
-        })
-
-        // La leyenda no existe en las fichas con cierre propio (`ending`)
-        if (!container.current?.querySelector(".legend-container")) return
-        const tl = gsap.timeline({
-            scrollTrigger: {
-                trigger: ".legend-container",
-                start: "top top",
-            },
-        })
-        tl.from(".reveal", {
-            opacity: 0,
-            y: 10,
-            stagger: 0.1
-        })
-    }, container)
-
-
+    useGsap((root) => createLogofolioSingle(root), container)
 
   return (
     <div ref={container} className='flex flex-col'>
-        <div className='absolute bottom-5 left-1/2 -translate-x-1/2 z-30'>
-            <svg className='svg animate-float  w-24 ' viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M5.70711 9.71069c-.39053.39051-.39053 1.02371 0 1.41421l4.89219 4.8874c.7812.7804 2.047.7801 2.8278-.0006l4.8903-4.8904c.3906-.3905.3906-1.0237 0-1.41422-.3905-.39053-1.0237-.39053-1.4142 0l-4.1856 4.18562c-.3905.3906-1.0237.3905-1.4142 0L7.12132 9.71069c-.39052-.39053-1.02369-.39053-1.41421 0Z" fill="#70FFE5"/></svg>
+        {/* Cartel "scroll": abajo al centro de la primera pantalla. El envoltorio se desvanece al scrollear */}
+        <div data-logofolio-scroll-out className='absolute bottom-8 left-1/2 -translate-x-1/2 z-30'>
+            <ScrollCue data-logofolio-scroll label={t('scroll')} className={`text-[clamp(1rem,1.3vw,1.4rem)] ${data.scrollCueClassName ?? 'text-brand-black'}`} />
         </div>
-        <div className='head min-h-44 flex items-end md:items-center pb-3 md:pb-0 justify-between mx-auto max-w-6xl w-full sticky top-0 bg-white rounded-b-xl px-6 z-30 backdrop-blur-md'>
-            <h1 className='title font-display text-5xl font-bold text-black'>
+        <div data-logofolio-head className='min-h-44 flex items-end md:items-center pb-3 md:pb-0 justify-between mx-auto max-w-6xl w-full sticky top-0 bg-white rounded-b-xl px-6 z-30 backdrop-blur-md'>
+            <h1 data-logofolio-title data-logofolio-heading className='font-display text-5xl font-bold text-black'>
                 {data.name}
             </h1>
-            <div className='flex items-center gap-8 title'>
+            <div data-logofolio-title className='flex items-center gap-8'>
                 <h4 className='hidden font-display text-base font-medium text-black md:block'>
                     <Link href={`/${LOGOFOLIO_SECTION}#${LOGOFOLIO_ANCHOR}`} className='hover:underline'>{t('back')}</Link>
                 </h4>
             </div>
         </div>
-        <div className='h-[150vh] flex justify-center sticky top-0 pt-[35vh]'>
+        {/* Sube por debajo de la cabecera (-mt-44 = su alto inicial, min-h-44) para que el logo quede
+            centrado en la pantalla desde la entrada, igual que cuando la cabecera ya se achicó */}
+        <div className='h-[150vh] sticky top-0 -mt-44'>
             <Image sizes='100vw' fill src={data.backgroundOne} alt={t('backgroundAlt', { name: data.name })} className='-z-10' />
-            <Image src={data.logo} alt={t('logoAlt', { name: data.name })} sizes='375px' width={375} height={200} className='object-contain logo max-h-[250px] ' />
+            <div className='flex h-svh items-center justify-center'>
+                <Image src={data.logo} alt={t('logoAlt', { name: data.name })} sizes='375px' width={375} height={200} data-logofolio-logo className='h-auto max-h-[250px] max-w-[80vw] object-contain' />
+            </div>
         </div>
         {
             data.secondSectionCustom ?
@@ -194,13 +116,13 @@ const NewLogofolioComp = ({
         {data.ending ?? (
           <>
             <div className='flex flex-col relative'>
-                <div className='flex lg:flex-row flex-col h-screen legend-container sticky top-0'>
+                <div data-logofolio-legend className='flex lg:flex-row flex-col h-screen sticky top-0'>
                     <div style={{backgroundColor: data.backgroundLegend}} className='lg:w-1/2 flex justify-center items-center relative h-screen lg:h-auto'>
                         {data.backgroundLegendImage && <Image sizes='50vw' src={data.backgroundLegendImage} alt={t('legendBackgroundAlt', { name: data.name })} fill className='object-cover' />}
                         <div className='flex flex-wrap justify-center gap-1 max-w-xl text-center font-display text-2xl font-medium relative z-20 px-8 md:px-0 w-3/5 text-white'>
                             {
                                 data.legend.split(" ").map((char: string, index: number) => (
-                                        <p className='reveal' key={index}>{char}</p>
+                                        <p data-logofolio-reveal key={index}>{char}</p>
                                 ))
                             }
                         </div>

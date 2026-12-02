@@ -56,6 +56,7 @@
     "ui": {
       "label": "Logofolio",
       "back": "Atrás",
+      "scroll": "scroll",
       "concept": "Concepto:",
       "discover": "Ver sitio",
       "client": "Cliente:",
@@ -445,6 +446,7 @@
     "titleLine2": "Hagámosla realidad.",
     "intro": "Puede ser una idea a medio cocinar, un gran problema, un pensamiento raro o algo que venís queriendo resolver hace años.",
     "introCta": "Contanos. Nosotros nos encargamos del resto…",
+    "whatsapp": "Contactar por WhatsApp",
     "form": {
       "tabs": {
         "contact": "contacto",

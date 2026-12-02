@@ -56,6 +56,7 @@
     "ui": {
       "label": "Logofolio",
       "back": "Back",
+      "scroll": "scroll",
       "concept": "Concept:",
       "discover": "Discover Site",
       "client": "Client:",
@@ -445,6 +446,7 @@
     "titleLine2": "Let's make it a thing.",
     "intro": "It can be a half-baked idea, a big problem, a weird thought or something you've been meaning to fix for years.",
     "introCta": "Tell us. We'll take it from there…",
+    "whatsapp": "Contact via WhatsApp",
     "form": {
       "tabs": {
         "contact": "contact",

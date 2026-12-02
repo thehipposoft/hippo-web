@@ -24,7 +24,7 @@ const FIELD =
   "w-full border-b-2 border-(--field-line) bg-transparent pb-1 font-display text-[clamp(1rem,1.15vw,1.25rem)] text-black outline-none transition-colors duration-300 placeholder:text-(--field-line) focus:border-(--field-focus) aria-invalid:border-red-500";
 
 // Botón del formulario ("¡enviar!" y "siguiente" comparten el estilo)
-const FORM_BUTTON =
+export const FORM_BUTTON =
   "cursor-pointer rounded-full border-2 border-brand-pink px-8 py-1.5 font-display text-[clamp(0.95rem,1.05vw,1.15rem)] font-bold shadow-[1px_2px_0_0_var(--color-brand-pink)] transition-colors duration-300 hover:bg-brand-pink/40 disabled:cursor-wait disabled:opacity-50";
 
 /** "Siguiente": esquina inferior derecha de la hoja del folder (que es la caja posicionada) */
