@@ -8,7 +8,9 @@ import { createStartIntro } from "@/animations/start/intro";
 import { createStartScroll } from "@/animations/start/scroll";
 import { createTileHover } from "@/animations/start/tileHover";
 import ScrollCue from "@/components/ScrollCue";
+import SantaHat from "@/components/christmas/SantaHat";
 import SectionTiles, { SECTION_TILES_VARS } from "@/components/SectionTiles";
+import { useChristmasSeason } from "@/lib/christmas";
 import { useGsap } from "@/lib/useGsap";
 import { useTileTransition } from "@/lib/useTileTransition";
 
@@ -35,6 +37,7 @@ const LINES = [
 
 export default function Start() {
   const t = useTranslations("Home");
+  const christmas = useChristmasSeason();
   const rootRef = useRef<HTMLElement>(null);
   const { handleTileClick, overlay } = useTileTransition(
     () => rootRef.current?.querySelector<HTMLElement>("[data-start-box]") ?? null,
@@ -129,21 +132,27 @@ export default function Start() {
               className="absolute inset-0 h-auto w-full opacity-0 brightness-0 invert"
             />
           </div>
-          {/* Cartel "scroll": a la altura del logo, en la esquina inferior derecha de la caja */}
-          <ScrollCue
-            data-start-scroll
-            label={t("scroll")}
+          {/* Cartel "scroll": a la altura del logo, en la esquina inferior derecha de la caja.
+              La entrada (intro) anima el cartel y la salida (scroll) el envoltorio: si se scrollea
+              antes de que aparezca, la entrada ocurre igual pero adentro de un envoltorio ya oculto. */}
+          <div
+            data-start-scroll-out
             className="absolute bottom-[calc(var(--start-box)*0.06)] right-[calc(var(--start-box)*0.08)] text-[max(0.75rem,calc(var(--start-box)*0.03))] text-brand-darkblue"
-          />
-          <Image
-          data-start-mark
-          src="/assets/images/hippo-small.svg"
-          alt=""
-          aria-hidden
-          width={49}
-          height={46}
-          className="invisible absolute left-[20%] top-[20%] size-[60%] object-contain opacity-0"
-        />
+          >
+            <ScrollCue data-start-scroll label={t("scroll")} />
+          </div>
+          {/* Hipopótamo del centro. En las fiestas lleva gorro (lib/christmas.ts) */}
+          <div data-start-mark className="invisible absolute left-[20%] top-[20%] size-[60%] opacity-0">
+            <Image
+              src="/assets/images/hippo-small.svg"
+              alt=""
+              aria-hidden
+              width={49}
+              height={46}
+              className="size-full object-contain"
+            />
+            {christmas && <SantaHat className="absolute inset-0 size-full" />}
+          </div>
         </div>
       </section>
 

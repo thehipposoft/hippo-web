@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { getTranslations } from "next-intl/server";
+import ChristmasDecorations from "@/components/christmas/ChristmasDecorations";
 import LocaleSwitcher from "@/components/LocaleSwitcher";
 import SmoothScroll from "@/components/SmoothScroll";
 import { routing } from "@/i18n/routing";
@@ -54,6 +55,8 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[lo
         <NextIntlClientProvider>
           <SmoothScroll />
           <LocaleSwitcher />
+          {/* Adornos navideños: se muestran solos hasta fin de diciembre (lib/christmas.ts) */}
+          <ChristmasDecorations />
           {children}
         </NextIntlClientProvider>
       </body>

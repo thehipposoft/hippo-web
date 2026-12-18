@@ -3,6 +3,7 @@
 import { Link } from "@/i18n/navigation";
 import type { MouseEvent } from "react";
 import { useTranslations } from "next-intl";
+import { useChristmasSeason } from "@/lib/christmas";
 import { getSection, getSectionHref, type Section, type SectionSlug } from "@/lib/sections";
 
 // Variables que necesita la grilla (el contenedor también tiene que definir --start-box,
@@ -17,7 +18,16 @@ export const SECTION_TILES_VARS =
 // - desktop (md): 5 columnas × 3 filas (centro en col 3 / fila 2)
 // `from`: lado desde el que entran. `wave`: tanda de entrada (0 = primeros).
 // Clases completas (mobile + md:) para que Tailwind las genere.
-const TILES: { slug: SectionSlug; from: string; wave: number; position: string; colors: string }[] = [
+// `underGarland`: recuadros de las esquinas de arriba. Mientras están los adornos navideños
+// (lib/christmas.ts) su título va abajo, para que no lo tapen las guirnaldas.
+const TILES: {
+  slug: SectionSlug;
+  from: string;
+  wave: number;
+  position: string;
+  colors: string;
+  underGarland?: boolean;
+}[] = [
   {
     slug: "branding-design",
     from: "left",
@@ -52,6 +62,7 @@ const TILES: { slug: SectionSlug; from: string; wave: number; position: string; 
     wave: 2,
     position: "col-span-2 col-start-1 row-start-1 md:col-span-1 md:col-start-1 md:row-span-2 md:row-start-1",
     colors: "bg-brand-darkblue text-white",
+    underGarland: true,
   },
   {
     slug: "about",
@@ -66,6 +77,7 @@ const TILES: { slug: SectionSlug; from: string; wave: number; position: string; 
     wave: 3,
     position: "col-start-3 row-start-1 md:col-start-5 md:row-start-1",
     colors: "bg-brand-darkgreen text-brand-green",
+    underGarland: true,
   },
   {
     slug: "portfolio",
@@ -85,6 +97,7 @@ type SectionTilesProps = {
 export default function SectionTiles({ className = "", onTileClick }: SectionTilesProps) {
   const t = useTranslations("Sections");
   const tNav = useTranslations("Nav");
+  const christmas = useChristmasSeason();
   return (
     <nav
       aria-label={tNav("sections")}
@@ -102,7 +115,7 @@ export default function SectionTiles({ className = "", onTileClick }: SectionTil
             data-start-tile
             data-from={tile.from}
             data-wave={tile.wave}
-            className={`pointer-events-none min-w-0 overflow-hidden rounded-xl border border-transparent p-[clamp(1rem,2vw,1.75rem)] font-display text-[clamp(1.25rem,2.6vw,2.5rem)] font-bold leading-tight ${tile.position} ${tile.colors}`}
+            className={`pointer-events-none min-w-0 overflow-hidden rounded-xl border border-transparent p-[clamp(1rem,2vw,1.75rem)] font-display text-[clamp(1.25rem,2.6vw,2.5rem)] font-bold leading-tight ${tile.position} ${tile.colors} ${christmas && tile.underGarland ? "flex flex-col justify-end" : ""}`}
           >
             {/* Título + copia oscura para el hover (ver animations/start/tileHover.ts) */}
             <span className="relative -my-[0.2em] block overflow-hidden py-[0.2em]">
