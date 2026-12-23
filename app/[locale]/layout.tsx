@@ -9,6 +9,7 @@ import { routing } from "@/i18n/routing";
 import { fontVariables } from "@/lib/fonts";
 import { OG_LOCALE, SHARE_IMAGE, SITE_NAME, SITE_URL } from "@/lib/seo";
 import "../globals.css";
+import GoogleAnalytics from "./GoogleAnalytics";
 
 export async function generateMetadata({ params }: LayoutProps<"/[locale]">): Promise<Metadata> {
   const { locale } = await params;
@@ -54,6 +55,7 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[lo
       <body className="min-h-full flex flex-col">
         <NextIntlClientProvider>
           <SmoothScroll />
+          <GoogleAnalytics />
           <LocaleSwitcher />
           {/* Adornos navideños: se muestran solos hasta fin de diciembre (lib/christmas.ts) */}
           <ChristmasDecorations />
