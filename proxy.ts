@@ -54,6 +54,8 @@ export default function proxy(request: NextRequest) {
 }
 
 export const config = {
-  // Todo menos /api, /_next, /_vercel y archivos con extensión (favicon, imágenes, sitemap.xml…)
-  matcher: "/((?!api|_next|_vercel|.*\\..*).*)",
+  // Todo menos /api, /wrapped/… (resúmenes anuales, sin idioma de la web), /_next, /_vercel y
+  // archivos con extensión (favicon, imágenes, sitemap.xml…). "/wrapped" solo sí pasa por acá:
+  // si no, caería en app/[locale] con "wrapped" como idioma; así recibe el 404 de siempre.
+  matcher: "/((?!api|wrapped/|_next|_vercel|.*\\..*).*)",
 };

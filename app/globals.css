@@ -1,5 +1,8 @@
 @import "tailwindcss";
 
+/* short: pantallas bajas en mobile (lo usan los resúmenes /wrapped) */
+@custom-variant short (@media (max-height: 700px) and (max-width: 819px));
+
 /* ---------------------------------------------------------------
    Design tokens → clases de Tailwind
    --------------------------------------------------------------- */

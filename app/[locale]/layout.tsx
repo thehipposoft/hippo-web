@@ -9,7 +9,7 @@ import { routing } from "@/i18n/routing";
 import { fontVariables } from "@/lib/fonts";
 import { OG_LOCALE, SHARE_IMAGE, SITE_NAME, SITE_URL } from "@/lib/seo";
 import "../globals.css";
-import GoogleAnalytics from "./GoogleAnalytics";
+import GoogleAnalytics from "@/components/GoogleAnalytics";
 
 export async function generateMetadata({ params }: LayoutProps<"/[locale]">): Promise<Metadata> {
   const { locale } = await params;

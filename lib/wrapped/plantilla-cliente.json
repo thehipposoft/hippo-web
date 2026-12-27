@@ -1,0 +1,59 @@
+{
+  "slug": "nombre-CODIGO8",
+  "lang": "es",
+  "client": "Nombre del cliente",
+  "year": 2026,
+  "people": {
+    "count": 0,
+    "where": "México"
+  },
+  "countries": {
+    "total": 0,
+    "count": 0,
+    "list": [
+      {
+        "name": "País",
+        "users": 0
+      }
+    ]
+  },
+  "weeks": {
+    "now": [],
+    "prev": []
+  },
+  "peak": {
+    "date": "2026-01-01",
+    "views": 0,
+    "normal": 0
+  },
+  "pages": [
+    {
+      "name": "Inicio",
+      "perPerson": 0
+    }
+  ],
+  "cities": [
+    {
+      "name": "Ciudad",
+      "users": 0,
+      "lat": 0,
+      "lon": 0
+    }
+  ],
+  "search": {
+    "visits": 0,
+    "ai": 0
+  },
+  "share": [
+    {
+      "value": "0",
+      "label": "personas"
+    }
+  ],
+  "idea": {
+    "title": "",
+    "text": "",
+    "query": "",
+    "position": 0
+  }
+}

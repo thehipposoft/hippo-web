@@ -39,3 +39,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# resúmenes /wrapped: JSON con métricas reales de clientes (van en variables de entorno)
+/wrapped-data/
