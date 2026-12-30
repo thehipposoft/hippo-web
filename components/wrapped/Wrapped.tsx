@@ -4,6 +4,7 @@ import { useLayoutEffect, useRef, type CSSProperties, type ReactNode } from 'rea
 import gsap from 'gsap';
 import { COPY } from '@/lib/wrapped/copy';
 import type { WrappedData } from '@/lib/wrapped/types';
+import Image from 'next/image';
 import HippoLogo from './HippoLogo';
 import { IRREGULAR_MASK } from '@/lib/shapes';
 
@@ -104,8 +105,8 @@ function buildSlides(d: WrappedData): Slide[] {
             {t.intro.split(/(?<=[.!?])\s+/).map((line) => <span key={line} className="block">{line}</span>)}
           </p>
         </div>
-        <ul aria-hidden className="absolute left-[calc(5.5%+1.25rem)] top-[calc(70%+1.5rem)] m-0 flex list-none gap-[1.8vw] p-0 min-[820px]:left-[calc(63%+2rem)] min-[820px]:top-[calc(60%+1.75rem)] min-[820px]:gap-[clamp(0.4rem,0.8vw,0.9rem)]">
-          {SWATCHES.map((color) => <li key={color} data-tile="" className={cx('size-[7vw] min-[820px]:size-[clamp(1.5rem,2.5vw,2.75rem)]', IRREGULAR_MASK, color)} />)}
+        <ul aria-hidden className="absolute left-[calc(5.5%+1.25rem)] top-[calc(70%+1.5rem)] m-0 flex list-none gap-[1.5vw] p-0 min-[820px]:left-[calc(63%+2rem)] min-[820px]:top-[calc(60%+1.75rem)] min-[820px]:gap-[clamp(0.3rem,0.6vw,0.7rem)]">
+          {SWATCHES.map((color) => <li key={color} data-tile="" className={cx('size-[5vw] min-[820px]:size-[clamp(1rem,1.6vw,1.75rem)]', IRREGULAR_MASK, color)} />)}
         </ul>
         {/* Año grande, apoyado sobre la línea del 30% (crece hacia arriba, sin tocar el nombre) */}
         <span data-a="" className="absolute bottom-[calc(70%+0.5rem)] right-[calc(5.5%+1.25rem)] font-display text-[22vw] font-bold leading-[.8] tracking-[-.03em] text-brand-blue min-[820px]:bottom-[calc(70%+1rem)] min-[820px]:right-[calc(37%+1.5rem)] min-[820px]:text-[clamp(4rem,10vw,10rem)]">{d.year}</span>
@@ -307,11 +308,6 @@ function buildSlides(d: WrappedData): Slide[] {
         <div className={TEXT}>
           <h2 data-a="" className={H}>{d.idea.title}</h2>
           <p data-a="" className={P}>{d.idea.text}</p>
-          {/* Misma forma que los botones de la web (FORM_BUTTON del formulario de contacto), en azul oscuro */}
-          <a data-a="" href={CTA_URL} target="_blank" rel="noopener" onClick={() => track('wrapped_cta', d.client)}
-            className="mt-7 inline-flex min-h-14 items-center rounded-full border-2 border-brand-darkblue bg-white px-8 font-display text-lg font-bold text-brand-darkblue no-underline shadow-[2px_4px_0_0_var(--color-brand-darkblue)] transition-[background-color,color,translate,box-shadow] duration-300 ease-out hover:translate-x-0.5 hover:translate-y-1 hover:bg-brand-darkblue hover:text-white hover:shadow-[0_0_0_0_var(--color-brand-darkblue)] focus-visible:bg-brand-darkblue focus-visible:text-white motion-reduce:transition-none short:mt-3.5 short:min-h-[46px] short:text-base">
-            {t.cta(d.year + 1)}
-          </a>
         </div>
         {d.idea.query && d.idea.position && (
           <div className={cx(VISUAL, 'flex flex-col justify-center')}>
@@ -326,9 +322,44 @@ function buildSlides(d: WrappedData): Slide[] {
     ),
   });
 
+  // Cierre: mismo lenguaje que la portada (blanco y recuadros de la marca) y el botón de contacto
+  out.push({
+    id: 'thanks', cls: 'bg-white', layout: 'center',
+    body: (
+      /* Texto y personaje juntos y centrados. Mobile: en columna, todo centrado */
+      <div className="flex size-full flex-col items-center justify-center gap-[clamp(16px,3vh,32px)] min-[820px]:flex-row min-[820px]:gap-[6vw]">
+        <div className={cx(TEXT, 'flex flex-col items-center text-center text-brand-darkblue min-[820px]:items-start min-[820px]:text-left')}>
+          <ul aria-hidden className="m-0 mb-8 flex list-none gap-[clamp(0.3rem,1.5vw,0.7rem)] p-0 short:mb-4">
+            {SWATCHES.map((color) => <li key={color} data-tile="" className={cx('size-[clamp(1rem,5vw,1.75rem)]', IRREGULAR_MASK, color)} />)}
+          </ul>
+          <h2 data-a="" className="m-0 font-display text-[clamp(38px,10vw,84px)] font-bold leading-[.95] tracking-[-.02em] text-balance short:text-[36px]">{t.thanksTitle}</h2>
+          <p data-a="" className="m-0 mt-6 text-[clamp(17px,2.2vw,21px)] leading-[1.45] text-brand-darkblue/80 short:mt-4">
+            {t.thanksText(d.year + 1).map((line) => <span key={line} className="block">{line}</span>)}
+          </p>
+          {/* Misma forma que los botones de la web (FORM_BUTTON del formulario de contacto), en azul oscuro */}
+          <div data-a="" className="mt-9 flex flex-col items-center gap-4 min-[820px]:items-start short:mt-5 short:gap-3">
+            <a href={CTA_URL} target="_blank" rel="noopener" onClick={() => track('wrapped_cta', d.client)} className={BUTTON}>
+              {t.cta(d.year + 1)}
+            </a>
+            <a href={homeUrl(d.lang)} onClick={() => track('wrapped_home', d.client)} className={BUTTON}>
+              {t.site}
+            </a>
+          </div>
+        </div>
+        {/* El personaje de Hippo, como en el cierre de "Nosotros" */}
+        <div data-pop="" className="flex min-h-0 shrink justify-center">
+          <Image src="/assets/images/hippo-personaje.svg" alt="" width={314} height={508} className="h-[clamp(110px,22vh,190px)] w-auto -scale-x-100 object-contain min-[820px]:h-[min(34rem,62vh)]" />
+        </div>
+      </div>
+    ),
+  });
+
   return out;
 }
 
+const BUTTON = 'inline-flex min-h-14 items-center rounded-full border-2 border-brand-darkblue bg-white px-8 font-display text-lg font-bold text-brand-darkblue no-underline shadow-[2px_4px_0_0_var(--color-brand-darkblue)] transition-[background-color,color,translate,box-shadow] duration-300 ease-out hover:translate-x-0.5 hover:translate-y-1 hover:bg-brand-darkblue hover:text-white hover:shadow-[0_0_0_0_var(--color-brand-darkblue)] focus-visible:bg-brand-darkblue focus-visible:text-white motion-reduce:transition-none short:min-h-[46px] short:text-base';
+// Inicio de la web en el idioma del cliente (no hay versión en alemán: va la inglesa)
+const homeUrl = (lang: WrappedData['lang']) => (lang === 'es' ? '/' : '/en');
 const NAV_BUTTON = 'pointer-events-auto size-12 cursor-pointer rounded-full border-2 border-current bg-transparent p-0 font-[family-name:var(--font-instrument)] text-xl font-semibold leading-none text-inherit disabled:cursor-default disabled:opacity-30';
 
 export default function Wrapped({ data }: { data: WrappedData }) {
@@ -343,6 +374,7 @@ export default function Wrapped({ data }: { data: WrappedData }) {
     const [prev, next] = el.querySelectorAll<HTMLButtonElement>('nav button');
     const marks = el.querySelectorAll<HTMLElement>('[data-mark]');
     const chrome = el.querySelectorAll<HTMLElement>('[data-chrome]');
+    const nav = el.querySelector<HTMLElement>('[data-nav]')!;
     const canvas = el.querySelector<HTMLCanvasElement>('canvas')!;
     const chart = el.querySelector<SVGSVGElement>('[data-chart]');
     const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -411,6 +443,7 @@ export default function Wrapped({ data }: { data: WrappedData }) {
       chrome.forEach((n) => { n.style.color = slides[i].ink ?? '#283750'; n.style.setProperty('--dot', slides[i].id === 'people' ? '#fff' : '#01b6ce'); });
       marks.forEach((m, j) => m.toggleAttribute('data-on', j <= i));
       prev.disabled = i === 0; next.disabled = i === sections.length - 1;
+      nav.toggleAttribute('data-big', i === 0 || i === sections.length - 1);
       sections.forEach((s, j) => { s.inert = j !== i; });
       timelines[i]?.play();
       if (!seen.has(i)) {
@@ -458,8 +491,12 @@ export default function Wrapped({ data }: { data: WrappedData }) {
       <main data-deck="" tabIndex={0} aria-label={t.share(data.client, data.year)} className="flex h-full snap-x snap-mandatory overflow-x-auto overflow-y-hidden outline-0 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
         {slides.map((s) => <section key={s.id} className={cx(SLIDE, LAYOUT[s.layout], s.cls)}>{s.body}</section>)}
       </main>
-      <nav data-chrome="" className="pointer-events-none absolute bottom-[18px] left-6 right-5 z-3 flex items-center gap-2 transition-colors duration-300 motion-reduce:transition-none">
-        <HippoLogo className="mr-auto h-[26px] w-[76px]" />
+      <nav data-chrome="" data-nav="" className="group pointer-events-none absolute bottom-[18px] left-6 right-5 z-3 flex items-center gap-2 transition-colors duration-300 motion-reduce:transition-none">
+        {/* Más grande en la portada y en el cierre; lleva al inicio de la web */}
+        <a href={homeUrl(data.lang)} aria-label="Hippo" onClick={() => track('wrapped_home', data.client)}
+          className="pointer-events-auto mr-auto block h-[26px] w-[76px] text-inherit transition-[height,width] duration-300 group-data-big:h-11 group-data-big:w-[148px] motion-reduce:transition-none">
+          <HippoLogo className="size-full" />
+        </a>
         <button type="button" aria-label={t.prev} className={NAV_BUTTON}>←</button>
         <button type="button" aria-label={t.next} className={NAV_BUTTON}>→</button>
       </nav>

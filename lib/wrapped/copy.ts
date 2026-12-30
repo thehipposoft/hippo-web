@@ -10,6 +10,7 @@ type Copy = {
   citiesTitle: string; citiesText: (n: string) => string;
   searchTitle: string; searchText: string; ai: (n: number) => string; aiText: string;
   share: (c: string, y: number) => string; position: (y: number) => string; cta: (y: number) => string;
+  thanksTitle: string; site: string; thanksText: (y: number) => [string, string];
   rank: string; prev: string; next: string;
 };
 
@@ -39,7 +40,8 @@ export const COPY: Record<Lang, Copy> = {
     ai: (n) => `Y ${n} llegaron desde un asistente de IA`, aiText: 'Un canal nuevo que vale la pena seguir.',
     share: (c, y) => `${c} en ${y}`,
     position: (y) => `Tu posición media en Google para esta búsqueda durante ${y}.`,
-    cta: (y) => `Hablemos de tu ${y}`, rank: 'Puesto', prev: 'Anterior', next: 'Siguiente',
+    cta: (y) => `Hablemos de tu ${y}`,
+    thanksTitle: 'Gracias por este año juntos', site: 'Visita nuestro nuevo sitio', thanksText: (y) => [`Les deseamos un próspero ${y}.`, 'Aquí estamos para seguir construyendo y creciendo juntos.'], rank: 'Puesto', prev: 'Anterior', next: 'Siguiente',
   },
   en: {
     intro: 'This was your year on the web. Tap to start.',
@@ -66,7 +68,8 @@ export const COPY: Record<Lang, Copy> = {
     ai: (n) => `And ${n} came from an AI assistant`, aiText: 'A new channel worth watching.',
     share: (c, y) => `${c} in ${y}`,
     position: (y) => `Your average Google position for this search in ${y}.`,
-    cta: (y) => `Let’s talk about ${y}`, rank: 'Position', prev: 'Previous', next: 'Next',
+    cta: (y) => `Let’s talk about ${y}`,
+    thanksTitle: 'Thank you for this year together', site: 'Visit our new site', thanksText: (y) => [`We wish you a prosperous ${y}.`, 'We’re here to keep building and growing together.'], rank: 'Position', prev: 'Previous', next: 'Next',
   },
   de: {
     intro: 'Das war Ihr Jahr im Web. Tippen Sie, um zu starten.',
@@ -93,6 +96,7 @@ export const COPY: Record<Lang, Copy> = {
     ai: (n) => `Und ${n} kamen über einen KI-Assistenten`, aiText: 'Ein neuer Kanal, den man im Blick behalten sollte.',
     share: (c, y) => `${c} im Jahr ${y}`,
     position: (y) => `Ihre durchschnittliche Google-Position für diese Suche im Jahr ${y}.`,
-    cta: (y) => `Sprechen wir über ${y}`, rank: 'Platz', prev: 'Zurück', next: 'Weiter',
+    cta: (y) => `Sprechen wir über ${y}`,
+    thanksTitle: 'Danke für dieses gemeinsame Jahr', site: 'Zu unserer neuen Website', thanksText: (y) => [`Wir wünschen Ihnen ein erfolgreiches ${y}.`, 'Wir sind weiter für Sie da, um gemeinsam zu bauen und zu wachsen.'], rank: 'Platz', prev: 'Zurück', next: 'Weiter',
   },
 };
